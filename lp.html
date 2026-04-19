@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>500円からのAI講座 | ART-TRA</title>
+  <style>
+    :root {
+      --ink: #0c1a35;
+      --ink-sub: #4a5a72;
+      --ink-light: #8a9bb5;
+      --bg: #ffffff;
+      --bg-soft: #f0f4f8;
+      --bg-dark: #0c1a35;
+      --border: #d4dde8;
+      --teal: #4ab8be;
+      --teal-soft: #e8f6f7;
+      --red: #b85c5c;
+      --red-bg: #f7eded;
+    }
+    .em { color: var(--red); }
+    .em-bg { background: var(--red-bg); color: var(--red); padding: 1px 4px; border-radius: 3px; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Hiragino Sans', 'Noto Sans JP', -apple-system, sans-serif; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+
+    /* ── Hero ── */
+    .hero {
+      background: var(--bg-dark);
+      color: #fff;
+      padding: 80px 48px 80px;
+      text-align: center;
+    }
+    .hero-text {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero .seminar-type {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(24px, 4vw, 48px);
+      font-weight: 800;
+      line-height: 1.4;
+      margin-bottom: 32px;
+      letter-spacing: -0.5px;
+    }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .hero-meta .meta-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .hero-meta .meta-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.3);
+      text-transform: uppercase;
+    }
+    .hero-meta .meta-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .hero-meta .meta-divider {
+      width: 1px;
+      height: 36px;
+      background: rgba(255,255,255,0.12);
+    }
+    .hero p.sub {
+      font-size: 14px;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 36px;
+      line-height: 1.9;
+      font-weight: 300;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--teal);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 16px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+      width: fit-content;
+    }
+    .cta-btn:hover { opacity: 0.85; }
+    .hero .price-note { margin-top: 12px; font-size: 11px; color: rgba(255,255,255,0.28); letter-spacing: 0.5px; }
+
+    /* ── Stats 3-up ── */
+    .stats {
+      background: var(--bg-soft);
+      padding: 64px 48px;
+    }
+    .stats-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .stat-block {
+      background: var(--bg);
+      padding: 36px 32px;
+      text-align: center;
+    }
+    .stat-block .num { font-size: 48px; font-weight: 700; letter-spacing: -2px; color: var(--ink); line-height: 1; margin-bottom: 8px; }
+    .stat-block .num span { font-size: 24px; }
+    .stat-block p { font-size: 13px; color: var(--ink-sub); line-height: 1.7; font-weight: 300; }
+
+    /* ── Problem ── */
+    .problem {
+      padding: 80px 48px;
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .problem-left {}
+    .label { font-size: 11px; font-weight: 600; color: var(--teal); letter-spacing: 2.5px; margin-bottom: 16px; text-transform: uppercase; display: block; }
+    .problem h2 { font-size: clamp(18px, 2.5vw, 26px); font-weight: 700; margin-bottom: 0; line-height: 1.5; letter-spacing: -0.3px; }
+    .problem-right {}
+    .quote-box {
+      background: var(--teal-soft);
+      border-left: 2px solid var(--teal);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      font-size: 16px;
+      color: var(--ink-sub);
+      line-height: 1.7;
+    }
+    .problem p { font-size: 14px; line-height: 1.9; color: var(--ink-sub); margin-bottom: 14px; font-weight: 300; }
+    .problem strong { color: var(--ink); font-weight: 600; }
+
+    /* ── Cases ── */
+    .cases {
+      background: var(--bg-soft);
+      padding: 80px 48px;
+    }
+    .cases-header {
+      max-width: 960px;
+      margin: 0 auto 40px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .cases-header h2 { font-size: clamp(18px, 2.5vw, 26px); font-weight: 700; letter-spacing: -0.3px; }
+    .cases-header .note { font-size: 13px; color: var(--ink-sub); font-weight: 300; max-width: 320px; text-align: right; line-height: 1.7; }
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .case-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+    .case-card .icon { font-size: 22px; margin-bottom: 14px; }
+    .case-card h3 { font-size: 13px; font-weight: 600; margin-bottom: 10px; color: var(--ink-sub); }
+    .case-card p { font-size: 14px; line-height: 1.8; color: var(--ink-sub); font-weight: 300; }
+    .case-card .result { margin-top: 16px; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--bg-soft); padding: 10px 14px; border-radius: 8px; line-height: 1.6; }
+
+    /* ── Contents ── */
+    .contents {
+      padding: 80px 48px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .contents > .label { margin-bottom: 12px; }
+    .contents h2 { font-size: clamp(18px, 2.5vw, 26px); font-weight: 700; margin-bottom: 40px; letter-spacing: -0.3px; }
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .content-card {
+      border-top: 2px solid var(--teal);
+      padding-top: 24px;
+    }
+    .content-card .num { font-size: 11px; font-weight: 600; color: var(--teal); letter-spacing: 1px; margin-bottom: 16px; }
+    .content-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 10px; line-height: 1.5; }
+    .content-card p { font-size: 13px; color: var(--ink-sub); line-height: 1.8; font-weight: 300; }
+
+    /* ── Target + Speaker ── */
+    .target-speaker {
+      background: var(--bg-dark);
+      color: #fff;
+      padding: 80px 48px;
+    }
+    .target-speaker-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+    .target .label { color: var(--teal); margin-bottom: 16px; }
+    .target h2 { font-size: clamp(18px, 2.5vw, 24px); font-weight: 700; margin-bottom: 28px; letter-spacing: -0.3px; }
+    .target ul { list-style: none; }
+    .target ul li {
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      font-size: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: rgba(255,255,255,0.65);
+      font-weight: 300;
+    }
+    .target ul li::before { content: "—"; color: var(--teal); flex-shrink: 0; opacity: 0.6; }
+    .speaker .label { color: var(--teal); margin-bottom: 16px; }
+    .speaker h2 { font-size: clamp(18px, 2.5vw, 24px); font-weight: 700; margin-bottom: 28px; letter-spacing: -0.3px; }
+    .speaker-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 28px;
+    }
+    .speaker-card .name { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+    .speaker-card .org { font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 16px; }
+    .speaker-card p { font-size: 13px; line-height: 1.9; color: rgba(255,255,255,0.55); font-weight: 300; }
+
+    /* ── Overview ── */
+    .overview {
+      background: var(--bg-soft);
+      padding: 64px 48px;
+    }
+    .overview-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .overview-left .label { margin-bottom: 12px; }
+    .overview-left h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; }
+    .overview table { width: 100%; border-collapse: collapse; }
+    .overview td { padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 14px; vertical-align: top; }
+    .overview td:first-child { width: 80px; color: var(--ink-sub); font-weight: 300; }
+
+    /* ── Final CTA ── */
+    .final-cta {
+      text-align: center;
+      padding: 96px 24px;
+      background: var(--bg);
+    }
+    .final-cta h2 { font-size: clamp(22px, 3.5vw, 34px); font-weight: 700; margin-bottom: 12px; line-height: 1.4; letter-spacing: -0.5px; }
+    .final-cta p { font-size: 14px; color: var(--ink-sub); margin-bottom: 40px; font-weight: 300; }
+    .final-cta .cta-btn { background: var(--teal); color: #fff; font-size: 15px; padding: 16px 44px; }
+    .final-cta .cta-btn:hover { opacity: 0.8; }
+    .final-cta .sub-note { margin-top: 14px; font-size: 11px; color: var(--ink-light); letter-spacing: 0.5px; }
+
+    /* ── Pricing ── */
+    .pricing {
+      background: var(--bg-dark);
+      padding: 80px 48px;
+    }
+    .pricing-inner { max-width: 960px; margin: 0 auto; }
+    .pricing > .pricing-inner > .label { color: var(--teal); }
+    .pricing h2 { font-size: clamp(18px, 2.5vw, 26px); font-weight: 700; color: #fff; margin-bottom: 40px; letter-spacing: -0.3px; }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .pricing-card {
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pricing-card.featured {
+      border-color: var(--teal);
+      background: rgba(74,184,190,0.06);
+    }
+    .pricing-card .plan-label { font-size: 11px; font-weight: 600; letter-spacing: 2px; color: var(--teal); text-transform: uppercase; }
+    .pricing-card .plan-name { font-size: 18px; font-weight: 700; color: #fff; }
+    .pricing-card .plan-price { font-size: 36px; font-weight: 700; color: #fff; letter-spacing: -1px; line-height: 1; }
+    .pricing-card .plan-price span { font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.4); margin-left: 4px; }
+    .pricing-card .plan-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.8; font-weight: 300; }
+    .pricing-card .plan-tag { font-size: 12px; color: var(--teal); background: rgba(74,184,190,0.12); padding: 4px 10px; border-radius: 20px; width: fit-content; }
+    .pricing-card .plan-cta {
+      margin-top: 8px;
+      display: inline-block;
+      background: var(--teal);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+      text-align: center;
+    }
+    .pricing-card .plan-cta:hover { opacity: 0.85; }
+
+    /* ── Footer ── */
+    footer { background: var(--bg-soft); color: var(--ink-light); text-align: center; padding: 24px; font-size: 12px; letter-spacing: 0.5px; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-text { padding: 48px 24px; }
+      .hero-image-wrap { height: 240px; }
+      .stats { padding: 48px 24px; }
+      .stats-inner { grid-template-columns: 1fr; }
+      .problem { grid-template-columns: 1fr; padding: 48px 24px; gap: 32px; }
+      .cases { padding: 48px 24px; }
+      .cases-header { flex-direction: column; gap: 8px; }
+      .cases-header .note { text-align: left; }
+      .case-grid { grid-template-columns: 1fr; }
+      .contents { padding: 48px 24px; }
+      .content-grid { grid-template-columns: 1fr; }
+      .target-speaker { padding: 48px 24px; }
+      .target-speaker-inner { grid-template-columns: 1fr; gap: 48px; }
+      .overview { padding: 48px 24px; }
+      .overview-inner { grid-template-columns: 1fr; gap: 32px; }
+      .pricing { padding: 48px 24px; }
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="seminar-type">Online Seminar · Claude Code導入支援</div>
+      <h1>年100万円をAIに貢ぐ大学生、<br>石井が語る<br>500円からのAI講座</h1>
+      <div class="hero-meta">
+        <div class="meta-item">
+          <span class="meta-label">Date</span>
+          <span class="meta-value">4月19日（土）</span>
+        </div>
+        <div class="meta-divider"></div>
+        <div class="meta-item">
+          <span class="meta-label">Format</span>
+          <span class="meta-value">オンライン開催</span>
+        </div>
+        <div class="meta-divider"></div>
+        <div class="meta-item">
+          <span class="meta-label">Price</span>
+          <span class="meta-value">¥500〜</span>
+        </div>
+      </div>
+      <p class="sub">企業の88%がAIを導入。成果を出せているのは、<span class="em">わずか6%——。</span><br>差はツールではなく「設計」です。60分で設計図をお渡しします。</p>
+      <a href="https://peatix.com/us/event/4970492" target="_blank" class="cta-btn">セミナーに申し込む</a>
+      <p class="price-note">お申込み後に開催詳細をご案内します</p>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="stats-inner">
+      <div class="stat-block">
+        <div class="num">88<span>%</span></div>
+        <p>すでにAIを導入している企業の割合</p>
+      </div>
+      <div class="stat-block" style="background: var(--red-bg);">
+        <div class="num em">6<span>%</span></div>
+        <p style="color: var(--red); opacity: 0.8;">実際に成果を出せている企業の割合</p>
+      </div>
+      <div class="stat-block">
+        <div class="num" style="color: var(--ink-sub);">82<span>%</span></div>
+        <p>導入しても何も変わっていない企業の割合</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem -->
+  <section class="problem">
+    <div class="problem-left">
+      <span class="label">WHY IT FAILS</span>
+      <h2>なぜ、AIを入れても<br>何も変わらないのか</h2>
+    </div>
+    <div class="problem-right">
+      <div class="quote-box">「ChatGPT使っていいよ。なんか効率化してみて。」</div>
+      <p>3ヶ月後、何も変わっていません。</p>
+      <p>AIが使えないのではありません。「何を指示すればいいか」が設計されていない——それだけです。包丁を買っても、レシピがなければ料理はできない。</p>
+      <p>必要なのはITスキルではありません。<strong>「自分の業務を言葉で説明できること」だけ</strong>です。88%と6%を分けるのは、ツールの差ではなく<strong class="em">設計の差</strong>。</p>
+    </div>
+  </section>
+
+  <!-- Cases -->
+  <section class="cases">
+    <div class="cases-header">
+      <h2>実際に起きた事例</h2>
+      <p class="note">2人に共通するのは、誰よりも早く動いたこと。当日、目の前で実演します。</p>
+    </div>
+    <div class="case-grid">
+      <div class="case-card">
+        <div class="icon">⚖️</div>
+        <h3>税理士（プログラミング経験ゼロ）</h3>
+        <p>顧問先60社の仕訳を寝ている間に自動処理するシステムを構築。</p>
+        <div class="result">スタッフ6人分・<span class="em">年間3,000万円</span>の人件費 → スタッフ0人で回る</div>
+      </div>
+      <div class="case-card">
+        <div class="icon">🍴</div>
+        <h3>飲食チェーン74店舗オーナー（プログラミング経験ゼロ）</h3>
+        <p>AIに指示するだけで全店の原価率をリアルタイム可視化する経営管理アプリを作成。</p>
+        <div class="result">月次手集計が消え、経営判断の<span class="em">タイムラグがゼロ</span>に</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contents -->
+  <section class="contents">
+    <span class="label">AGENDA</span>
+    <h2>セミナーでお伝えすること</h2>
+    <div class="content-grid">
+      <div class="content-card">
+        <div class="num">01</div>
+        <h3>ChatGPTとClaudeは何が違うのか（実演デモ）</h3>
+        <p>「普通の使い方」と「設計された使い方」——たった1行の指示でAIがチームとして動く瞬間を実演します。</p>
+      </div>
+      <div class="content-card">
+        <div class="num">02</div>
+        <h3>Chat・Cowork・Code——3つのモードと活用の深さ</h3>
+        <p>GmailやSlackをAIが直接操作する「Cowork」、繰り返し作業を自動化する「Code」。1日2時間の余白を生む設計。</p>
+      </div>
+      <div class="content-card">
+        <div class="num">03</div>
+        <h3>なぜ88%の企業は成果が出ないのか</h3>
+        <p>「業務の深い理解 × AI技術の知識」——この掛け算が抜けている構造を60分で解説します。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Target + Speaker -->
+  <section class="target-speaker">
+    <div class="target-speaker-inner">
+      <div class="target">
+        <span class="label">FOR WHO</span>
+        <h2>こんな方におすすめ</h2>
+        <ul>
+          <li>AIを入れたが、社内で活用が進まない経営者・経営幹部</li>
+          <li>何から始めればいいかわからない方</li>
+          <li>「AI社員」「AIエージェント」が気になっている方</li>
+          <li>RPAを導入したが、効果が出なかった方</li>
+          <li>人手不足を採用コストなしで解決したい方</li>
+          <li>業種不問（製造・サービス・建設・士業・小売 など）</li>
+        </ul>
+      </div>
+      <div class="speaker">
+        <span class="label">SPEAKER</span>
+        <h2>登壇者</h2>
+        <div class="speaker-card">
+          <div class="name">石井 利樹</div>
+          <div class="org">ART-TRA株式会社 チーフエンジニア</div>
+          <p>月200時間以上・年100万円以上をAIに投じて実践を続ける大学生エンジニア。人流データを活用した研究に取り組んでいる。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section class="overview">
+    <div class="overview-inner">
+      <div class="overview-left">
+        <span class="label">INFO</span>
+        <h2>開催概要</h2>
+      </div>
+      <table>
+        <tr><td>日時</td><td>4月19日</td></tr>
+        <tr><td>形式</td><td>オンライン（詳細はお申込み後にご案内）</td></tr>
+        <tr><td>参加費</td><td>¥500</td></tr>
+        <tr><td>対象</td><td>経営者・経営幹部・個人事業主（業種不問）</td></tr>
+        <tr><td>主催</td><td>ART-TRA株式会社</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing">
+    <div class="pricing-inner">
+      <span class="label">PRICING</span>
+      <h2>参加プランを選ぶ</h2>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="plan-label">ワンコインAI講座</div>
+          <div class="plan-name">Claude Code 入門講座</div>
+          <div class="plan-price">¥500<span>/ 人</span></div>
+          <div class="plan-desc">AIの基本的な使い方から、ChatGPTとClaudeの違いまで。60分でAI活用の全体像を掴む入門セミナー。</div>
+          <a href="https://peatix.com/us/event/4970492" target="_blank" class="plan-cta">このセミナーに申し込む</a>
+        </div>
+        <div class="pricing-card featured">
+          <div class="plan-tag">おすすめ</div>
+          <div class="plan-label">お土産コード付</div>
+          <div class="plan-name">Claude Code 実践講座</div>
+          <div class="plan-price">¥1,000<span>/ 人</span></div>
+          <div class="plan-desc">入門内容に加え、実際に業務で使えるClaudeコードをお土産として持ち帰れる実践プラン。</div>
+          <a href="https://peatix.com/us/event/4970492" target="_blank" class="plan-cta">このセミナーに申し込む</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final-cta">
+    <h2>業務という名の「手作業」を<br>終わらせる60分</h2>
+    <p>参加費¥500。当日、あなたの目の前で実演します。</p>
+    <a href="https://peatix.com/us/event/4970492" target="_blank" class="cta-btn">今すぐ申し込む（¥500）</a>
+    <p class="sub-note">オンライン開催 · お申込み後に詳細をご案内します</p>
+  </section>
+
+  <footer>
+    <p>© ART-TRA株式会社</p>
+  </footer>
+
+</body>
+</html>
